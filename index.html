@@ -280,6 +280,17 @@ body::after{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;
 html,button,a,.cant,.cant *{touch-action:manipulation}
 button,a{-webkit-tap-highlight-color:transparent}
 @media (hover:none){.prod:hover .foto img,.prod:hover .foto.vit img,.foto-escena:hover img{transform:none}.prod:hover .foto .luz{opacity:0}.prod{transform:none!important}}
+.probado{padding:90px 0}
+.probado .cont{display:grid;gap:32px;align-items:center}
+@media (min-width:860px){.probado .cont{grid-template-columns:1fr 1fr}}
+.probado-video{margin:0;position:relative;border-radius:22px;overflow:hidden;aspect-ratio:9/16;max-height:82svh;justify-self:center;width:min(100%,440px);background:#16120E;box-shadow:0 40px 80px #000a,0 0 0 1px #E8B45C26}
+.probado-video video{display:block;width:100%;height:100%;object-fit:cover}
+.probado-video video::cue{background:#0A0806cc;color:#F3E9D2;font-size:15px}
+.probado-video .play{position:absolute;inset:auto 0 0 0;margin:auto;bottom:50%;transform:translateY(50%);display:flex;flex-direction:column;align-items:center;gap:12px;background:none;border:0;color:#F3E9D2;cursor:pointer}
+.probado-video .play svg{width:78px;height:78px;padding:22px;border-radius:50%;background:#E8B45C;color:#0A0806;box-shadow:0 0 0 10px #E8B45C33,0 20px 40px #000c;transition:transform .3s}
+.probado-video .play:hover svg{transform:scale(1.08)}
+.probado-video .play span{font-size:14px;letter-spacing:.04em;background:#0A0806aa;padding:6px 12px;border-radius:99px}
+.probado-video.sonando .play{display:none}
 </style>
 </head>
 <body>
@@ -321,6 +332,18 @@ button,a{-webkit-tap-highlight-color:transparent}
     <p class="bajada rev">Brasa pareja, sin humo negro y con trozos que duran. Grabado en un asado de verdad.</p>
   </div>
 </section>
+
+<section class="probado" aria-label="Probamos el carbón en un asado"><div class="cont">
+  <div>
+    <span class="rotulo rev">Lo probamos nosotros</span>
+    <h2 class="tit rev">Un asado de principio a fin</h2>
+    <p class="bajada rev">Soy Sebastián, de BRASCO. Antes de venderte un saco lo prendemos en nuestra parrilla. Aquí lo ves sin cortes raros: cómo prende, cómo arde y cómo queda la carne.</p>
+  </div>
+  <figure class="probado-video rev">
+    <video src="img/asado-seba.mp4" poster="img/asado-seba.jpg" playsinline preload="none" controls aria-label="Sebastián prendiendo carbón BRASCO y haciendo un asado"><track kind="captions" src="img/asado-seba.vtt" srclang="es" label="Español" default></video>
+    <button class="play" type="button" aria-label="Ver video con sonido"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span>Ver con sonido · 49 s</span></button>
+  </figure>
+</div></section>
 
 <section class="vitrina" aria-label="La bolsa BRASCO"><div class="cont">
   <figure class="foto-escena rev"><img src="img/bolsa-escena.webp" alt="Bolsa de carbón de 2 kg sobre una mesa de madera, con una parrilla encendida detrás" width="1000" height="1333" loading="lazy"><figcaption>Bolsa real retocada y ambientada con IA</figcaption></figure>
@@ -622,6 +645,11 @@ addEventListener('scroll',()=>{const r=o.getBoundingClientRect();if(r.bottom<0||
 /* video: se reproduce solo cuando se ve, y no con movimiento reducido */
 (()=>{const v=$('.envivo video');if(!v)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('loop');return}
 new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.25}).observe(v)})();
+
+/* video de Sebastián: play con sonido; pausa el crepitar de fondo */
+(()=>{const f=$('.probado-video');if(!f)return;const v=f.querySelector('video'),b=f.querySelector('.play');v.controls=false;
+b.addEventListener('click',()=>{v.muted=false;v.controls=true;f.classList.add('sonando');v.play().catch(()=>{})});
+v.addEventListener('ended',()=>{f.classList.remove('sonando');v.controls=false;v.currentTime=0})})();
 </script>
 </body>
 </html>
