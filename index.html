@@ -189,8 +189,8 @@ body::after{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;
 .paso{display:grid;gap:22px;align-items:center}
 @media (min-width:820px){.paso{grid-template-columns:1fr 1fr;gap:56px}.paso:nth-child(2) .foto{order:2}}
 .paso .foto{aspect-ratio:4/5;border-radius:4px;overflow:hidden;position:relative}
-.paso .foto img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.8s cubic-bezier(.2,.7,.2,1)}
-.paso.ver .foto img{transform:scale(1)}
+.paso .foto img{width:100%;height:100%;object-fit:cover}
+
 .paso .num{font:300 13px/1 var(--tit);letter-spacing:.4em;color:var(--oro);display:flex;align-items:center;gap:14px}
 .paso .num::after{content:"";height:1px;width:60px;background:var(--oro);opacity:.5}
 .paso h3{font:600 clamp(32px,6vw,48px)/1 var(--tit);text-transform:uppercase;letter-spacing:.04em;margin:14px 0 12px}
@@ -319,7 +319,7 @@ button,a{-webkit-tap-highlight-color:transparent}
   <p class="bajada rev">Cada saco pasa por nuestras manos antes de llegar a ti.</p>
   <div class="oficio">
     <div class="paso rev"><div class="foto"><img src="img/trozos.webp" alt="Trozos de carbón de leña nativa" loading="lazy"></div><div><span class="num">01</span><h3>Elegimos</h3><p>Compramos carbón de leña nativa a productores de la cordillera de Ñuble. Hualle, espino y otras variedades, cada una con su carácter.</p></div></div>
-    <div class="paso rev"><div class="foto"><img src="img/encendida.webp?v=3" alt="Carbón encendido durante una prueba" loading="lazy"></div><div><span class="num">02</span><h3>Probamos</h3><p>Antes de envasar, probamos cada saco: cómo suena, cuánto demora en prender, cuánto dura la brasa y cuánta ceniza deja.</p></div></div>
+    <div class="paso rev"><div class="foto"><img src="img/encendida.webp?v=4" alt="Carbón encendido durante una prueba" loading="lazy"></div><div><span class="num">02</span><h3>Probamos</h3><p>Antes de envasar, probamos cada saco: cómo suena, cuánto demora en prender, cuánto dura la brasa y cuánta ceniza deja.</p></div></div>
     <div class="paso rev"><div class="foto"><img src="img/camioneta.webp" alt="Camioneta cargada con bolsas de carbón" loading="lazy"></div><div><span class="num">03</span><h3>Entregamos</h3><p>Lo envasamos en Coihueco y lo llevamos a tu negocio en Chillán, o lo retiras en nuestra bodega.</p></div></div>
   </div>
 </div></section>
