@@ -269,6 +269,10 @@ body::after{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;
 .prod .foto.vit{background:radial-gradient(ellipse 70% 70% at 50% 55%,#3a2410,#16120E 70%);display:grid;place-items:center}
 .prod .foto.vit{position:relative}.prod .foto.vit img{position:absolute;inset:8% 0;margin:auto;width:100%;height:84%;object-fit:contain;filter:drop-shadow(0 18px 18px #000b);transform-origin:50% 90%}
 .prod:hover .foto.vit img{transform:scale(1.05) rotate(-2deg)}
+.foto-escena{margin:0;position:relative;border-radius:22px;overflow:hidden;box-shadow:0 40px 80px #000a,0 0 0 1px #E8B45C26}
+.foto-escena img{display:block;width:100%;height:auto;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.foto-escena:hover img{transform:scale(1.03)}
+.foto-escena figcaption{position:absolute;left:14px;bottom:12px;font-size:11px;color:#F3E9D2b3;background:#0A080699;padding:4px 9px;border-radius:99px;backdrop-filter:blur(6px)}
 </style>
 </head>
 <body>
@@ -303,7 +307,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;
 
 
 <section class="vitrina" aria-label="La bolsa BRASCO"><div class="cont">
-  <div class="escena rev"><span class="halo"></span><span class="piso"></span><img class="bolsa" src="img/bolsa.webp" alt="Bolsa de papel kraft negra de 2 kg con carbón" width="700" height="887" loading="lazy"></div>
+  <figure class="foto-escena rev"><img src="img/bolsa-escena.webp" alt="Bolsa de carbón de 2 kg sobre una mesa de madera, con una parrilla encendida detrás" width="1000" height="1333" loading="lazy"><figcaption>Bolsa real · ambientación hecha con IA</figcaption></figure>
   <div>
     <span class="rotulo rev">La bolsa</span>
     <h2 class="tit rev">Lista para tu mostrador</h2>
@@ -597,12 +601,7 @@ if(fino){const pu=$('#puntero');let px=0,py=0,cx=0,cy=0;
 (()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const o=$('.origen'),im=$('.origen .img');
 addEventListener('scroll',()=>{const r=o.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;im.style.transform=`translateY(${(r.top/innerHeight)*-60}px)`},{passive:true})})();
 
-/* bolsa que gira con el mouse o el teléfono */
-(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const b=$('.escena .bolsa'),e=$('.escena');
-const mover=(x,y)=>b.style.transform=`rotateY(${x*22}deg) rotateX(${-y*10}deg)`;
-e.addEventListener('pointermove',ev=>{const r=e.getBoundingClientRect();mover((ev.clientX-r.left)/r.width-.5,(ev.clientY-r.top)/r.height-.5)});
-e.addEventListener('pointerleave',()=>b.style.transform='');
-addEventListener('deviceorientation',ev=>{const r=e.getBoundingClientRect();if(ev.gamma!=null&&r.top<innerHeight&&r.bottom>0)mover(Math.max(-.5,Math.min(.5,ev.gamma/50)),0)},{passive:true})})();
+
 </script>
 </body>
 </html>
