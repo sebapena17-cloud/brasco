@@ -248,6 +248,27 @@ body::after{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;
 .cita::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,#0A080688,var(--negro) 80%)}
 .creditos{width:100%;font-size:11px;opacity:.6;margin-top:6px}
 .creditos a{color:inherit}
+
+.vitrina{position:relative;overflow:hidden;padding:90px 0 80px;background:radial-gradient(ellipse 60% 55% at 50% 45%,#3a2410 0%,#1a120b 40%,var(--negro) 75%)}
+.vitrina .cont{display:grid;gap:40px;align-items:center}
+@media (min-width:860px){.vitrina .cont{grid-template-columns:1.1fr 1fr}}
+.escena{position:relative;display:grid;place-items:center;min-height:440px;perspective:1200px}
+.escena::before{content:"";position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ffb46a40,#E8B45C14 40%,transparent 68%);filter:blur(10px);animation:respira 5s ease-in-out infinite}
+.escena .halo{position:absolute;width:min(86%,440px);aspect-ratio:1;border-radius:50%;border:1px solid #E8B45C33}
+.escena .halo::after{content:"";position:absolute;inset:18px;border-radius:50%;border:1px dashed #E8B45C22;animation:gira 60s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.escena .bolsa{position:relative;width:min(62vw,300px);filter:drop-shadow(0 40px 40px #000c) drop-shadow(0 0 1px #000);animation:flota 6s ease-in-out infinite;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+@keyframes flota{0%,100%{translate:0 0}50%{translate:0 -14px}}
+.escena .piso{position:absolute;bottom:22px;width:min(52vw,260px);height:26px;border-radius:50%;background:radial-gradient(ellipse,#000d,transparent 70%);animation:sombra 6s ease-in-out infinite}
+@keyframes sombra{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(.86);opacity:.6}}
+.escena .reflejo{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 40%,#fff2 50%,transparent 60%);background-size:250% 100%;animation:brillo 7s 1s ease-in-out infinite;-webkit-mask:url(img/bolsa.webp) center/min(62vw,300px) no-repeat;mask:url(img/bolsa.webp) center/min(62vw,300px) no-repeat;mix-blend-mode:overlay}
+.fichas{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--linea);border:1px solid var(--linea);border-radius:18px;overflow:hidden;margin:26px 0 28px}
+.fichas div{background:#0A0806cc;padding:16px 18px}
+.fichas b{display:block;font:600 26px/1 var(--tit);color:var(--oro);letter-spacing:.03em}
+.fichas span{font-size:13px;color:var(--gris)}
+.prod .foto.vit{background:radial-gradient(ellipse 70% 70% at 50% 55%,#3a2410,#16120E 70%);display:grid;place-items:center}
+.prod .foto.vit{position:relative}.prod .foto.vit img{position:absolute;inset:8% 0;margin:auto;width:100%;height:84%;object-fit:contain;filter:drop-shadow(0 18px 18px #000b);transform-origin:50% 90%}
+.prod:hover .foto.vit img{transform:scale(1.05) rotate(-2deg)}
 </style>
 </head>
 <body>
@@ -280,6 +301,17 @@ body::after{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;
   </div>
 </div></section>
 
+
+<section class="vitrina" aria-label="La bolsa BRASCO"><div class="cont">
+  <div class="escena rev"><span class="halo"></span><span class="piso"></span><img class="bolsa" src="img/bolsa.webp" alt="Bolsa de papel kraft negra de 2 kg con carbón" width="700" height="887" loading="lazy"></div>
+  <div>
+    <span class="rotulo rev">La bolsa</span>
+    <h2 class="tit rev">Lista para tu mostrador</h2>
+    <p class="bajada rev" style="margin-bottom:0">Papel kraft negro, resistente y cerrado a mano. Se ve bien en la góndola y tu cliente sabe al tiro lo que lleva.</p>
+    <div class="fichas rev"><div><b>2 kg</b><span>Peso por bolsa</span></div><div><b>Leña nativa</b><span>Cordillera de Ñuble</span></div><div><b>Probado</b><span>Saco por saco</span></div><div><b>Kraft</b><span>Papel, no plástico</span></div></div>
+    <a class="btn rev" href="#productos">Pedir cotización</a>
+  </div>
+</div></section>
 
 <section class="origen" aria-label="Origen"><div class="img" role="img" aria-label="Nevados de Chillán sobre los campos de Ñuble"></div><div class="cont">
   <span class="rotulo rev">Origen</span>
@@ -371,7 +403,7 @@ async function cargar(){
 }
 function pintar(){
   $('#lista').innerHTML=PRODS.map(p=>{const n=CANT[p.id]||0;
-    return `<article class="prod"><div class="foto"><span class="luz"></span>${p.fotos&&p.fotos[0]?`<img src="${esc(p.fotos[0])}" alt="${esc(p.nombre)}" loading="lazy">`:''}<span class="stock${p.disponible?'':' no'}">${p.disponible?'Disponible':'A pedido'}</span></div>
+    return `<article class="prod"><div class="foto${p.kg<10?' vit':''}"><span class="luz"></span>${p.kg<10?`<img src="img/bolsa.webp" alt="${esc(p.nombre)}" loading="lazy">`:p.fotos&&p.fotos[0]?`<img src="${esc(p.fotos[0])}" alt="${esc(p.nombre)}" loading="lazy">`:''}<span class="stock${p.disponible?'':' no'}">${p.disponible?'Disponible':'A pedido'}</span></div>
     <div class="cuerpo"><h3>${esc(p.nombre)} · ${String(p.kg).replace('.',',')} kg</h3>
     <p class="desc">Carbón ${esc((p.tipo||'vegetal').toLowerCase())}.${p.desc?' '+esc(p.desc):''}</p>
         <div class="cant"><button type="button" data-menos="${p.id}" aria-label="Quitar uno">−</button><input inputmode="numeric" value="${n||''}" placeholder="0" data-cant="${p.id}" aria-label="Cantidad de ${esc(p.nombre)}"><button type="button" data-mas="${p.id}" aria-label="Agregar uno">+</button>
@@ -564,6 +596,13 @@ if(fino){const pu=$('#puntero');let px=0,py=0,cx=0,cy=0;
 /* parallax del origen */
 (()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const o=$('.origen'),im=$('.origen .img');
 addEventListener('scroll',()=>{const r=o.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;im.style.transform=`translateY(${(r.top/innerHeight)*-60}px)`},{passive:true})})();
+
+/* bolsa que gira con el mouse o el teléfono */
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const b=$('.escena .bolsa'),e=$('.escena');
+const mover=(x,y)=>b.style.transform=`rotateY(${x*22}deg) rotateX(${-y*10}deg)`;
+e.addEventListener('pointermove',ev=>{const r=e.getBoundingClientRect();mover((ev.clientX-r.left)/r.width-.5,(ev.clientY-r.top)/r.height-.5)});
+e.addEventListener('pointerleave',()=>b.style.transform='');
+addEventListener('deviceorientation',ev=>{const r=e.getBoundingClientRect();if(ev.gamma!=null&&r.top<innerHeight&&r.bottom>0)mover(Math.max(-.5,Math.min(.5,ev.gamma/50)),0)},{passive:true})})();
 </script>
 </body>
 </html>
