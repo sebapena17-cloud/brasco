@@ -7,6 +7,7 @@
 <meta name="description" content="Carbón de leña nativa de Ñuble en bolsas de 2 kg y sacas de 28 kg. Cotiza para tu negocio, retiro en Coihueco o despacho a Chillán.">
 <meta name="theme-color" content="#0A0806">
 <link rel="icon" href="img/sello-chico.png">
+<link rel="preload" as="image" href="img/brasa.webp">
 <link rel="apple-touch-icon" href="img/icono.png">
 <meta property="og:title" content="BRASCO · Carbón vegetal de Ñuble">
 <meta property="og:description" content="Desde la cordillera a tu parrilla. Carbón para negocios con precio por volumen.">
@@ -41,7 +42,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .barra nav a.pedir{background:var(--oro);color:var(--negro);border-radius:999px;padding:9px 18px}
 
 .portada{position:relative;min-height:min(100svh,900px);display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;isolation:isolate}
-.portada .fondo{position:absolute;inset:0;z-index:-1;background:url(img/brasa.jpg) center 70%/cover;filter:saturate(1.1) brightness(.5);transform:scale(1.04)}
+.portada .fondo{position:absolute;inset:0;z-index:-1;background:url(img/brasa.webp) center 70%/cover;filter:saturate(1.1) brightness(.5);transform:scale(1.04)}
 .portada .fondo::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,#0A080633 0%,#0A0806aa 55%,#0A0806 100%)}
 .portada .cont{width:100%;padding-top:48px;padding-bottom:56px;display:flex;flex-direction:column;align-items:center}
 .portada .sello{width:min(64vw,320px);height:auto;margin:0 0 26px;filter:drop-shadow(0 20px 50px #000c);animation:aparece 1.2s cubic-bezier(.2,.7,.2,1) both}
@@ -100,7 +101,7 @@ section{padding:72px 0}
 
 .negocio{display:grid;gap:0;border:1px solid var(--linea);border-radius:20px;overflow:hidden;background:var(--sup)}
 @media (min-width:760px){.negocio{grid-template-columns:1fr 1fr}}
-.negocio .foto{min-height:260px;background:url(img/camioneta.jpg) center/cover;filter:brightness(.8)}
+.negocio .foto{min-height:260px;background:url(img/camioneta.webp) center/cover;filter:brightness(.8)}
 .negocio .txt{padding:28px 24px}
 .zonas{display:grid;gap:12px;margin-top:20px}
 .zona{border-top:1px solid var(--linea);padding-top:14px;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
@@ -176,7 +177,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;
 @keyframes introTxt{to{opacity:1}}
 #brasas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;mix-blend-mode:screen}
 .portada .cont{position:relative;z-index:1}
-.rev{opacity:0;transform:translateY(28px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.rev{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
 .rev.ver{opacity:1;transform:none}
 .bajar{position:absolute;left:50%;bottom:22px;z-index:1;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font:500 11px/1 var(--tit);letter-spacing:.4em;color:var(--gris);text-decoration:none;padding-left:.4em}
 .bajar::after{content:"";width:1px;height:38px;background:linear-gradient(var(--oro),transparent);animation:goteo 2.2s infinite}
@@ -226,7 +227,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;
 .prod:hover .foto .luz{opacity:1}
 .cant .sub b.salta{animation:salta .45s cubic-bezier(.3,1.6,.5,1)}
 @keyframes salta{0%{transform:scale(1)}40%{transform:scale(1.35);color:#ffd38a}100%{transform:scale(1)}}
-.paso .foto{clip-path:inset(100% 0 0 0);transition:clip-path 1.5s cubic-bezier(.77,0,.18,1)}
+.paso .foto{clip-path:inset(100% 0 0 0);transition:clip-path .9s cubic-bezier(.77,0,.18,1)}
 .paso.ver .foto{clip-path:inset(0 0 0 0)}
 .btn{position:relative;overflow:hidden}
 .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff55 50%,transparent 70%);transform:translateX(-120%);transition:transform .9s cubic-bezier(.19,1,.22,1)}
@@ -237,14 +238,14 @@ body::after{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;
 @media (prefers-reduced-motion:reduce){.portada h1 .ln>span,.portada .lema,.portada p.sub,.portada .acciones{transform:none!important;opacity:1!important}.paso .foto{clip-path:none}.sello-caja::before,.sello-caja::after{animation:none}}
 
 .origen{position:relative;min-height:88svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;padding:0}
-.origen .img{position:absolute;inset:-12% 0;z-index:-1;background:url(img/nevados.jpg) center 40%/cover;will-change:transform}
+.origen .img{position:absolute;inset:-12% 0;z-index:-1;background:url(img/nevados.webp) center 40%/cover;will-change:transform}
 .origen::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--negro) 0%,transparent 22%,transparent 50%,#0A0806e8 88%,var(--negro))}
 .origen .cont{padding-bottom:80px;width:100%}
 .origen h2{font:600 clamp(40px,10vw,96px)/.92 var(--tit);text-transform:uppercase;letter-spacing:.04em;margin:0 0 16px}
 .origen p{color:var(--crema);opacity:.8;max-width:34em;margin:0}
 .origen .coord{display:block;margin-top:26px;font:500 12px/1 var(--tit);letter-spacing:.35em;color:var(--oro)}
 .cita{position:relative;overflow:hidden;isolation:isolate}
-.cita::before{content:"";position:absolute;inset:0;z-index:-1;background:url(img/asado.jpg) center/cover;opacity:.45;filter:blur(1px)}
+.cita::before{content:"";position:absolute;inset:0;z-index:-1;background:url(img/asado.webp) center/cover;opacity:.45;filter:blur(1px)}
 .cita::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,#0A080688,var(--negro) 80%)}
 .creditos{width:100%;font-size:11px;opacity:.6;margin-top:6px}
 .creditos a{color:inherit}
@@ -295,7 +296,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 </head>
 <body>
 <div class="progreso" id="progreso"></div><div class="puntero" id="puntero"></div>
-<div class="intro" id="intro" aria-hidden="true"><div><img src="img/sello.png" alt=""><i></i><span>PROBADO SACO POR SACO</span></div></div>
+<div class="intro" id="intro" aria-hidden="true"><div><img src="img/sello.webp" alt=""><i></i><span>PROBADO SACO POR SACO</span></div></div>
 
 <header class="barra"><div class="cont">
   <a class="marca" href="#" aria-label="BRASCO, inicio"><img src="img/sello-chico.png" alt=""><span>BRASCO</span></a>
@@ -304,7 +305,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 
 <main>
 <section class="portada" aria-label="BRASCO"><div class="fondo" role="img" aria-label="Brasas de carbón encendidas"></div><canvas id="brasas" aria-hidden="true"></canvas><div class="cont">
-  <div class="sello-caja"><img class="sello" src="img/sello.png" alt="Sello BRASCO: carbón de leña nativa, Región de Ñuble, Chile" width="640" height="640"></div>
+  <div class="sello-caja"><img class="sello" src="img/sello.webp" alt="Sello BRASCO: carbón de leña nativa, Región de Ñuble, Chile" width="640" height="640"></div>
   <h1 aria-label="Carbón de leña nativa para tu negocio"><span class="ln" aria-hidden="true"><span>Carbón de</span></span><span class="ln" aria-hidden="true"><span>leña nativa</span></span><span class="ln" aria-hidden="true"><span>para tu negocio</span></span></h1>
   <p class="lema">Probado saco por saco</p>
   <p class="sub">Abastecemos almacenes, botillerías y restoranes en Coihueco y Chillán. Precio especial por volumen y pedido en 3 pasos.</p>
@@ -317,15 +318,15 @@ button,a{-webkit-tap-highlight-color:transparent}
   <span class="rotulo rev">Nuestro oficio</span><h2 class="tit rev">Del bosque a tu negocio</h2>
   <p class="bajada rev">Cada saco pasa por nuestras manos antes de llegar a ti.</p>
   <div class="oficio">
-    <div class="paso rev"><div class="foto"><img src="img/trozos.jpg?v=2" alt="Trozos de carbón de leña nativa" loading="lazy"></div><div><span class="num">01</span><h3>Elegimos</h3><p>Compramos carbón de leña nativa a productores de la cordillera de Ñuble. Hualle, espino y otras variedades, cada una con su carácter.</p></div></div>
-    <div class="paso rev"><div class="foto"><img src="img/encendida.jpg?v=2" alt="Carbón encendido durante una prueba" loading="lazy"></div><div><span class="num">02</span><h3>Probamos</h3><p>Antes de envasar, probamos cada saco: cómo suena, cuánto demora en prender, cuánto dura la brasa y cuánta ceniza deja.</p></div></div>
-    <div class="paso rev"><div class="foto"><img src="img/camioneta.jpg" alt="Camioneta cargada con bolsas de carbón" loading="lazy"></div><div><span class="num">03</span><h3>Entregamos</h3><p>Lo envasamos en Coihueco y lo llevamos a tu negocio en Chillán, o lo retiras en nuestra bodega.</p></div></div>
+    <div class="paso rev"><div class="foto"><img src="img/trozos.webp" alt="Trozos de carbón de leña nativa" loading="lazy"></div><div><span class="num">01</span><h3>Elegimos</h3><p>Compramos carbón de leña nativa a productores de la cordillera de Ñuble. Hualle, espino y otras variedades, cada una con su carácter.</p></div></div>
+    <div class="paso rev"><div class="foto"><img src="img/encendida.webp" alt="Carbón encendido durante una prueba" loading="lazy"></div><div><span class="num">02</span><h3>Probamos</h3><p>Antes de envasar, probamos cada saco: cómo suena, cuánto demora en prender, cuánto dura la brasa y cuánta ceniza deja.</p></div></div>
+    <div class="paso rev"><div class="foto"><img src="img/camioneta.webp" alt="Camioneta cargada con bolsas de carbón" loading="lazy"></div><div><span class="num">03</span><h3>Entregamos</h3><p>Lo envasamos en Coihueco y lo llevamos a tu negocio en Chillán, o lo retiras en nuestra bodega.</p></div></div>
   </div>
 </div></section>
 
 
 <section class="envivo" aria-label="El carbón encendido">
-  <video src="img/carbon.mp4?v=2" poster="img/carbon-poster.jpg?v=2" muted loop playsinline preload="metadata" aria-label="Brasas de carbón BRASCO encendidas en una parrilla"></video>
+  <video src="img/carbon.mp4?v=2" poster="img/carbon-poster.webp" muted loop playsinline preload="metadata" aria-label="Brasas de carbón BRASCO encendidas en una parrilla"></video>
   <div class="cont envivo-txt">
     <span class="rotulo rev">En la parrilla</span>
     <h2 class="tit rev">Así prende</h2>
@@ -537,7 +538,7 @@ const intro=$('#intro');
 if(quieto||sessionStorage.getItem('brasco-intro')){intro.remove()}else{sessionStorage.setItem('brasco-intro','1');document.documentElement.style.overflow='hidden';
   setTimeout(()=>{intro.classList.add('fuera');document.documentElement.style.overflow='';setTimeout(()=>intro.remove(),1200)},2300)}
 /* revelado al bajar */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('ver');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -40px'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('ver');io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px 20% 0px'});
 const mirar=()=>document.querySelectorAll('.rev:not(.ver),.prod:not(.rev)').forEach(el=>{if(!el.classList.contains('rev'))el.classList.add('rev');io.observe(el)});
 mirar();new MutationObserver(mirar).observe($('#lista'),{childList:true});
 /* parallax suave */
