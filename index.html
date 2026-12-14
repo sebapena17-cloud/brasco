@@ -273,11 +273,10 @@ body::after{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;
 .foto-escena img{display:block;width:100%;height:auto;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .foto-escena:hover img{transform:scale(1.03)}
 .foto-escena figcaption{position:absolute;left:14px;bottom:12px;font-size:11px;color:#F3E9D2b3;background:#0A080699;padding:4px 9px;border-radius:99px;backdrop-filter:blur(6px)}
-.envivo{padding:80px 0}
-.envivo .cont{display:grid;gap:32px;align-items:center}
-@media (min-width:860px){.envivo .cont{grid-template-columns:1fr 1fr}.envivo-video{order:-1}}
-.envivo-video{margin:0;border-radius:22px;overflow:hidden;aspect-ratio:4/5;background:#16120E;box-shadow:0 40px 80px #000a,0 0 0 1px #E8B45C26;max-width:460px;width:100%;justify-self:center}
-.envivo-video video{display:block;width:100%;height:100%;object-fit:cover}
+.envivo{position:relative;min-height:92svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;padding:0}
+.envivo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.envivo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--negro) 0%,transparent 18%,transparent 45%,#0A0806d9 82%,var(--negro))}
+.envivo-txt{padding-bottom:70px;width:100%}
 html,button,a,.cant,.cant *{touch-action:manipulation}
 button,a{-webkit-tap-highlight-color:transparent}
 @media (hover:none){.prod:hover .foto img,.prod:hover .foto.vit img,.foto-escena:hover img{transform:none}.prod:hover .foto .luz{opacity:0}.prod{transform:none!important}}
@@ -314,14 +313,14 @@ button,a{-webkit-tap-highlight-color:transparent}
 </div></section>
 
 
-<section class="envivo" aria-label="El carbón encendido"><div class="cont">
-  <div class="envivo-txt">
+<section class="envivo" aria-label="El carbón encendido">
+  <video src="img/carbon.mp4" poster="img/carbon-poster.jpg" muted loop playsinline preload="metadata" aria-label="Brasas de carbón BRASCO encendidas en una parrilla"></video>
+  <div class="cont envivo-txt">
     <span class="rotulo rev">En la parrilla</span>
     <h2 class="tit rev">Así prende</h2>
     <p class="bajada rev">Brasa pareja, sin humo negro y con trozos que duran. Grabado en un asado de verdad.</p>
   </div>
-  <figure class="envivo-video rev"><video src="img/carbon.mp4" poster="img/carbon-poster.jpg" muted loop playsinline preload="metadata" aria-label="Brasas de carbón BRASCO encendidas en una parrilla"></video></figure>
-</div></section>
+</section>
 
 <section class="vitrina" aria-label="La bolsa BRASCO"><div class="cont">
   <figure class="foto-escena rev"><img src="img/bolsa-escena.webp" alt="Bolsa de carbón de 2 kg sobre una mesa de madera, con una parrilla encendida detrás" width="1000" height="1333" loading="lazy"><figcaption>Bolsa real retocada y ambientada con IA</figcaption></figure>
@@ -621,7 +620,7 @@ addEventListener('scroll',()=>{const r=o.getBoundingClientRect();if(r.bottom<0||
 
 
 /* video: se reproduce solo cuando se ve, y no con movimiento reducido */
-(()=>{const v=$('.envivo-video video');if(!v)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('loop');return}
+(()=>{const v=$('.envivo video');if(!v)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('loop');return}
 new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.25}).observe(v)})();
 </script>
 </body>
