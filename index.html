@@ -389,7 +389,7 @@ window.enviar=()=>{
     `Nombre: ${DATOS.nom}`,DATOS.neg?`Negocio: ${DATOS.neg}`:null,`WhatsApp: ${DATOS.tel}`,DATOS.nota?`Nota: ${DATOS.nota}`:null].filter(x=>x!==null);
   DATOS._link=waLink(L.join('\n'));
   try{localStorage.setItem('brasco-datos',JSON.stringify({...DATOS,_link:undefined}));localStorage.setItem('brasco-ultimo',JSON.stringify({cant:CANT,fecha:Date.now()}))}catch(e){}
-  window.open(DATOS._link,'_blank','noopener');PASO=4;paso();window.campana&&window.campana();
+  window.open(DATOS._link,'_blank','noopener');PASO=4;paso();window.sonarEnvio&&window.sonarEnvio();
 };
 /* Repetir el último pedido */
 (()=>{try{const g=JSON.parse(localStorage.getItem('brasco-ultimo'));if(!g||!g.cant||!Object.values(g.cant).some(Boolean))return;
@@ -434,12 +434,45 @@ function crepitar(){const a=ctx(),sal=a.createGain();sal.gain.value=0;sal.connec
     setTimeout(chasquido,Math.random()<.25?40+Math.random()*90:180+Math.random()*900)};chasquido();
   sal.gain.linearRampToValueAtTime(.55,a.currentTime+1.5);
   return {parar(){sal.gain.linearRampToValueAtTime(0,a.currentTime+.8);setTimeout(()=>{vivo=false;ruido.stop();sal.disconnect()},900)}}}
-function toque(f=880,dur=.18,vol=.08){if(!on)return;const a=ctx(),t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(a.destination);o.start(t);o.stop(t+dur+.02)}
-window.campana=()=>{if(!on)return;[[1318,0],[1760,.09],[2637,.18]].forEach(([f,d])=>setTimeout(()=>toque(f,.9,.06),d*1000))};
+/* ===== Sonidos de la interfaz (siempre suaves; el crepitar se activa con el parlante) ===== */
+const sal=()=>{const a=ctx();if(a.state==='suspended')a.resume();return a};
+const ruidoBuf=(a,seg)=>{const n=Math.floor(a.sampleRate*seg),b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;return b};
+function nota(f,dur,vol,tipo='sine',cuando=0){const a=sal(),t=a.currentTime+cuando,o=a.createOscillator(),g=a.createGain();o.type=tipo;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(a.destination);o.start(t);o.stop(t+dur+.05)}
+function golpe(fc,q,dur,vol,cuando=0){const a=sal(),t=a.currentTime+cuando,s=a.createBufferSource();s.buffer=ruidoBuf(a,dur);const f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=fc;f.Q.value=q;const g=a.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f).connect(g).connect(a.destination);s.start(t)}
+const SON={
+  /* buen carbón suena a vidrio: dos trozos que chocan */
+  carbon(){const p=1+Math.random()*.25;golpe(3200*p,14,.09,.5);nota(2350*p,.18,.035,'triangle');golpe(4100*p,16,.07,.28,.07);nota(3050*p,.14,.022,'triangle',.07)},
+  /* sacar un trozo: un toque más grave */
+  quitar(){golpe(1500,10,.08,.35);nota(980,.12,.03,'triangle')},
+  /* botón: toque de madera */
+  madera(){golpe(1100,4,.05,.45);nota(190,.09,.07)},
+  /* pasar el mouse: un roce mínimo */
+  roce(){golpe(5200,2,.025,.05)},
+  /* abrir la hoja del pedido: soplo de aire */
+  soplo(){const a=sal(),t=a.currentTime,s=a.createBufferSource();s.buffer=ruidoBuf(a,.5);const f=a.createBiquadFilter();f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(300,t);f.frequency.exponentialRampToValueAtTime(2400,t+.35);const g=a.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.12);g.gain.exponentialRampToValueAtTime(.0001,t+.48);s.connect(f).connect(g).connect(a.destination);s.start(t)},
+  /* abrir una pregunta: papel */
+  papel(){for(let i=0;i<3;i++)golpe(2600+Math.random()*2400,1.5,.04,.12,i*.035)},
+  /* enviar el pedido: se raspa un fósforo, prende y suena la campana */
+  fosforo(){const a=sal(),t=a.currentTime,s=a.createBufferSource();s.buffer=ruidoBuf(a,.35);const f=a.createBiquadFilter();f.type='highpass';f.frequency.setValueAtTime(900,t);f.frequency.exponentialRampToValueAtTime(5000,t+.22);const g=a.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.4,t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+.3);s.connect(f).connect(g).connect(a.destination);s.start(t);
+    const s2=a.createBufferSource();s2.buffer=ruidoBuf(a,.9);const f2=a.createBiquadFilter();f2.type='lowpass';f2.frequency.setValueAtTime(200,t+.25);f2.frequency.exponentialRampToValueAtTime(900,t+.5);const g2=a.createGain();g2.gain.setValueAtTime(.0001,t+.25);g2.gain.exponentialRampToValueAtTime(.5,t+.36);g2.gain.exponentialRampToValueAtTime(.0001,t+1.1);s2.connect(f2).connect(g2).connect(a.destination);s2.start(t+.25);
+    [[1318,.75],[1760,.84],[2637,.93]].forEach(([fq,d])=>nota(fq,1.1,.05,'sine',d))}
+};
+window.campana=()=>{};
 const bt=$('#sonido');
-bt.onclick=()=>{on=!on;bt.classList.toggle('on',on);bt.setAttribute('aria-pressed',on);bt.setAttribute('aria-label',on?'Silenciar':'Activar sonido de brasas');
-  if(on){ctx().resume();fuego=crepitar();toque(660,.25,.06)}else if(fuego){fuego.parar();fuego=null}};
-document.addEventListener('click',e=>{const m=e.target.closest('[data-mas],[data-menos]');if(m)toque(m.dataset.mas?990:700,.12,.07);else if(e.target.closest('.btn,summary'))toque(520,.16,.05)});
+bt.onclick=e=>{e.stopPropagation();on=!on;bt.classList.toggle('on',on);bt.setAttribute('aria-pressed',on);bt.setAttribute('aria-label',on?'Silenciar las brasas':'Activar sonido de brasas');
+  if(on){sal();fuego=crepitar();SON.madera()}else if(fuego){fuego.parar();fuego=null}};
+let mudo=false;try{mudo=localStorage.getItem('brasco-mudo')==='1'}catch(e){}
+const suena=k=>{if(!mudo)try{SON[k]()}catch(e){}};
+document.addEventListener('click',e=>{const el=e.target;
+  if(el.closest('[data-mas]'))return suena('carbon');
+  if(el.closest('[data-menos]'))return suena('quitar');
+  if(el.closest('#abrirPedido'))return suena('soplo');
+  if(el.closest('summary'))return suena('papel');
+  if(el.closest('[onclick="enviar()"]'))return;
+  if(el.closest('.btn,.pedir,nav a,.cerrar,.opcion'))suena('madera')},true);
+const finoMouse=matchMedia('(hover:hover) and (pointer:fine)').matches;
+if(finoMouse)document.addEventListener('pointerover',e=>{const el=e.target.closest('.btn,nav a,summary,.cant button');if(el&&el!==window._ult){window._ult=el;suena('roce')}});
+window.sonarEnvio=()=>suena('fosforo');
 })();
 </script>
 </body>
