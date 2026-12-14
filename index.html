@@ -292,7 +292,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 .probado-video .play:hover svg{transform:scale(1.08)}
 .probado-video .play span{font-size:14px;letter-spacing:.04em;background:#0A0806aa;padding:6px 12px;border-radius:99px}
 .probado-video.sonando .play{display:none}
-</style>
+.prod .dispo{font-size:13px;color:var(--oro);margin:8px 0 12px;letter-spacing:.01em}.prod .dispo.no{color:var(--gris)}</style>
 </head>
 <body>
 <div class="progreso" id="progreso"></div><div class="puntero" id="puntero"></div>
@@ -445,11 +445,19 @@ async function cargar(){
   pintar();
   $('#waArriba').href=$('#waAbajo').href=waLink('Hola, quiero consultar por carbón BRASCO.');
 }
+const uni=(p,x)=>p.kg<10?(x===1?'bolsa':'bolsas'):(x===1?'saca':'sacas');
+function etiqStock(p){const s=p.stock;if(!(s>0))return p.disponible?'Disponible':'A pedido';return s<=15?'Últimas '+s:'Disponible'}
+function lineaStock(p,n){const s=p.stock;
+  if(s==null)return p.disponible?'Listo para despacho.':'Lo conseguimos a pedido: escríbenos y lo coordinamos.';
+  if(!(s>0))return 'Agotado por ahora. Pídelo igual: vamos a buscar carbón a la cordillera para ti.';
+  if(n>s)return `Tenemos ${s} ${uni(p,s)} para despacho inmediato; el resto te lo conseguimos a pedido.`;
+  return s<=15?`Quedan solo ${s} ${uni(p,s)} de esta partida.`:`${s} ${uni(p,s)} listas para despacho.`}
 function pintar(){
   $('#lista').innerHTML=PRODS.map(p=>{const n=CANT[p.id]||0;
-    return `<article class="prod"><div class="foto${p.kg<10?' vit':''}"><span class="luz"></span>${p.kg<10?`<img src="img/bolsa.webp" alt="${esc(p.nombre)}" loading="lazy">`:p.fotos&&p.fotos[0]?`<img src="${esc(p.fotos[0])}" alt="${esc(p.nombre)}" loading="lazy">`:''}<span class="stock${p.disponible?'':' no'}">${p.disponible?'Disponible':'A pedido'}</span></div>
+    return `<article class="prod"><div class="foto${p.kg<10?' vit':''}"><span class="luz"></span>${p.kg<10?`<img src="img/bolsa.webp" alt="${esc(p.nombre)}" loading="lazy">`:p.fotos&&p.fotos[0]?`<img src="${esc(p.fotos[0])}" alt="${esc(p.nombre)}" loading="lazy">`:''}<span class="stock${p.disponible?'':' no'}">${etiqStock(p)}</span></div>
     <div class="cuerpo"><h3>${esc(p.nombre)} · ${String(p.kg).replace('.',',')} kg</h3>
     <p class="desc">Carbón ${esc((p.tipo||'vegetal').toLowerCase())}.${p.desc?' '+esc(p.desc):''}</p>
+    <p class="dispo${p.disponible?'':' no'}">${lineaStock(p,n)}</p>
         <div class="cant"><button type="button" data-menos="${p.id}" aria-label="Quitar uno">−</button><input inputmode="numeric" value="${n||''}" placeholder="0" data-cant="${p.id}" aria-label="Cantidad de ${esc(p.nombre)}"><button type="button" data-mas="${p.id}" aria-label="Agregar uno">+</button>
     <div class="sub"><b>${n||0}</b><small>${p.kg<10?'bolsas':'sacas'}</small></div></div></div></article>`}).join('');
   carro();
@@ -468,7 +476,7 @@ document.addEventListener('change',e=>{const i=e.target.closest('[data-cant]');i
 
 /* Pedido en 3 pasos */
 const hoja=$('#hoja');
-$('#abrirPedido').onclick=()=>{PASO=1;paso();hoja.showModal()};
+$('#abrirPedido').onclick=()=>{PASO=1;paso();hoja.showModal();window.marcar&&marcar('pedir')};
 $('#cerrarHoja').onclick=()=>hoja.close();
 hoja.addEventListener('click',e=>{if(e.target===hoja)hoja.close()});
 const manana=()=>{const d=new Date(Date.now()+864e5);return d.toLocaleDateString('sv')};
@@ -523,7 +531,7 @@ window.enviar=()=>{
     `Nombre: ${DATOS.nom}`,DATOS.neg?`Negocio: ${DATOS.neg}`:null,`WhatsApp: ${DATOS.tel}`,DATOS.nota?`Nota: ${DATOS.nota}`:null].filter(x=>x!==null);
   DATOS._link=waLink(L.join('\n'));
   try{localStorage.setItem('brasco-datos',JSON.stringify({...DATOS,_link:undefined}));localStorage.setItem('brasco-ultimo',JSON.stringify({cant:CANT,fecha:Date.now()}))}catch(e){}
-  window.open(DATOS._link,'_blank','noopener');PASO=4;paso();window.sonarEnvio&&window.sonarEnvio();
+  window.open(DATOS._link,'_blank','noopener');PASO=4;paso();window.sonarEnvio&&window.sonarEnvio();window.marcar&&marcar('whatsapp');
 };
 /* Repetir el último pedido */
 (()=>{try{const g=JSON.parse(localStorage.getItem('brasco-ultimo'));if(!g||!g.cant||!Object.values(g.cant).some(Boolean))return;
@@ -649,8 +657,28 @@ new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){v.play().catch(
 
 /* video de Sebastián: play con sonido; pausa el crepitar de fondo */
 (()=>{const f=$('.probado-video');if(!f)return;const v=f.querySelector('video'),b=f.querySelector('.play');v.controls=false;
-b.addEventListener('click',()=>{v.muted=false;v.controls=true;f.classList.add('sonando');v.play().catch(()=>{})});
+b.addEventListener('click',()=>{v.muted=false;v.controls=true;f.classList.add('sonando');v.play().catch(()=>{});window.marcar&&marcar('video')});
 v.addEventListener('ended',()=>{f.classList.remove('sonando');v.controls=false;v.currentTime=0})})();
+
+/* Estadísticas anónimas: cuántas personas entran y qué hacen (sin datos personales) */
+(()=>{
+  try{
+    let id=localStorage.getItem('brasco-v');if(!id){id=Math.random().toString(36).slice(2,12);localStorage.setItem('brasco-v',id)}
+    const disp=/Mobi|Android|iPhone/i.test(navigator.userAgent)?'Celular':'Computador';
+    const q=new URLSearchParams(location.search),r=(document.referrer||'').toLowerCase();
+    const origen=(q.get('utm_source')||q.get('o')||(/instagram/.test(r)?'Instagram':/facebook|fb\./.test(r)?'Facebook':/google/.test(r)?'Google':/whatsapp|wa\.me/.test(r)?'WhatsApp':/tiktok/.test(r)?'TikTok':r&&!r.includes(location.host)?new URL(r).host:'Directo')).slice(0,50);
+    const enviados=new Set();
+    window.marcar=(tipo,detalle)=>{const k=tipo+'|'+(detalle||'');if(tipo!=='whatsapp'&&enviados.has(k))return;enviados.add(k);
+      fetch(SB.url+'/rest/v1/visitas',{method:'POST',keepalive:true,headers:{apikey:SB.key,Authorization:'Bearer '+SB.key,'Content-Type':'application/json',Prefer:'return=minimal'},
+        body:JSON.stringify({tipo,detalle:detalle||null,visitante:id,disp,origen})}).catch(()=>{})};
+    if(!/^(localhost|127\.)/.test(location.hostname)){
+      marcar('visita');
+      const nom={oficio:'Nuestro oficio',envivo:'Video de brasas',probado:'Video del asado',vitrina:'La bolsa',origen:'Cordillera',productos:'Productos',entrega:'Entrega',preguntas:'Preguntas'};
+      const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const s=e.target,k=s.id||s.className.split(' ')[0];marcar('seccion',nom[k]||k);io.unobserve(s)}}),{threshold:.35});
+      document.querySelectorAll('#oficio,.envivo,.probado,.vitrina,.origen,#productos,#entrega,#preguntas').forEach(s=>io.observe(s));
+    }else window.marcar=()=>{};
+  }catch(e){window.marcar=()=>{}}
+})();
 </script>
 </body>
 </html>
