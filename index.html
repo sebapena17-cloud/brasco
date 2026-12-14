@@ -122,6 +122,13 @@ footer .sello-pie{width:56px;height:56px}
 
 .carro{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + var(--abajo));background:color-mix(in srgb,var(--sup) 90%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--linea);transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.9,.3,1.1)}
 .carro.ver{transform:none}
+.carro .btn{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--oro) 60%,#fff 0%)}
+footer{padding-bottom:calc(96px + var(--abajo))}
+.linea.elegir{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--linea)}
+.linea.elegir span{display:flex;flex-direction:column;font-weight:600}
+.linea.elegir small{color:var(--gris);font-weight:400;font-size:13px}
+.linea.elegir .cant{flex:none}
+#hojaPie .btn[disabled]{opacity:.45;cursor:default}
 .carro .cont{display:flex;align-items:center;gap:14px;padding:0}
 .carro .res{line-height:1.15}
 .carro .res b{display:block;font:800 26px var(--tit);color:var(--oro);font-variant-numeric:tabular-nums}
@@ -309,7 +316,7 @@ button,a{-webkit-tap-highlight-color:transparent}
   <h1 aria-label="Carbón de leña nativa para tu negocio"><span class="ln" aria-hidden="true"><span>Carbón de</span></span><span class="ln" aria-hidden="true"><span>leña nativa</span></span><span class="ln" aria-hidden="true"><span>para tu negocio</span></span></h1>
   <p class="lema">Probado saco por saco</p>
   <p class="sub">Abastecemos almacenes, botillerías y restoranes en Coihueco y Chillán. Precio especial por volumen y pedido en 3 pasos.</p>
-  <div class="acciones"><a class="btn" href="#productos">Pedir cotización</a><a class="btn borde" id="waArriba" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
+  <div class="acciones"><a class="btn" href="#productos">Hacer pedido</a><a class="btn borde" id="waArriba" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
 </div><a class="bajar" href="#oficio">BAJAR</a></section>
 
 <section class="cita"><div class="cont rev"><p>El fuego bueno empieza mucho antes de la parrilla.</p><small>BRASCO · ÑUBLE</small></div></section>
@@ -326,7 +333,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 
 
 <section class="envivo" aria-label="El carbón encendido">
-  <video src="img/carbon.mp4?v=2" poster="img/carbon-poster.webp" muted loop playsinline preload="metadata" aria-label="Brasas de carbón BRASCO encendidas en una parrilla"></video>
+  <video src="img/carbon.mp4?v=2" poster="img/carbon-poster.webp" muted autoplay loop playsinline webkit-playsinline preload="auto" aria-label="Brasas de carbón BRASCO encendidas en una parrilla"></video>
   <div class="cont envivo-txt">
     <span class="rotulo rev">En la parrilla</span>
     <h2 class="tit rev">Así prende</h2>
@@ -409,7 +416,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 
 <div class="carro" id="carro" aria-live="polite"><div class="cont">
   <div class="res"><b id="carroTotal"></b><small id="carroTxt">0 productos</small></div>
-  <button class="btn" type="button" id="abrirPedido">Pedir cotización</button>
+  <button class="btn" type="button" id="abrirPedido">Hacer pedido</button>
 </div></div>
 
 <dialog id="hoja" aria-labelledby="hojaTit">
@@ -427,7 +434,7 @@ const WA_DEF='56940194299';
 
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clp=n=>'$'+Math.round(n||0).toLocaleString('es-CL');
-let PRODS=[],WA=WA_DEF,CANT={},PASO=1,DATOS={};
+const hoja=document.getElementById('hoja');let PRODS=[],WA=WA_DEF,CANT={},PASO=1,DATOS={};
 try{DATOS=JSON.parse(localStorage.getItem('brasco-datos'))||{}}catch(e){}
 const bolsas=()=>PRODS.filter(p=>p.kg<10).reduce((s,p)=>s+(CANT[p.id]||0),0);
 const waLink=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
@@ -464,9 +471,11 @@ function pintar(){
 }
 function carro(){
   const n=Object.values(CANT).reduce((a,b)=>a+(b||0),0);
-  $('#carro').classList.toggle('ver',n>0);
+  $('#carro').classList.toggle('ver',n>0||window.PASO_PORTADA===true);
+  if(hoja&&hoja.open&&PASO===1){const f=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.cant;paso();if(f){const i=hoja.querySelector(`[data-cant="${f}"]`);i&&i.focus()}}
   $('#carroTotal').textContent=PRODS.filter(p=>CANT[p.id]).map(p=>`${CANT[p.id]} ${p.kg<10?'bolsa'+(CANT[p.id]>1?'s':''):'saca'+(CANT[p.id]>1?'s':'')}`).join(' y ')||'';
-  $('#carroTxt').textContent='Precio por volumen, te lo confirmamos';
+  $('#carroTotal').textContent=$('#carroTotal').textContent||'Leña nativa';
+  $('#carroTxt').textContent=n?'Precio por volumen, te lo confirmamos':'Bolsas y sacas para tu negocio';
 }
 document.addEventListener('click',e=>{
   const m=e.target.closest('[data-mas],[data-menos]');if(!m)return;
@@ -475,21 +484,27 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{const i=e.target.closest('[data-cant]');if(!i)return;CANT[i.dataset.cant]=Math.max(0,Math.floor(+i.value.replace(/\D/g,'')||0));pintar()});
 
 /* Pedido en 3 pasos */
-const hoja=$('#hoja');
-$('#abrirPedido').onclick=()=>{PASO=1;paso();hoja.showModal();window.marcar&&marcar('pedir')};
+window.abrirPedido=()=>{PASO=1;paso();hoja.showModal();window.marcar&&marcar('pedir')};
+$('#abrirPedido').onclick=abrirPedido;
+/* los botones Pedir de arriba y de la portada abren el pedido al tiro, sin bajar */
+document.querySelectorAll('a.pedir[href="#productos"],a.btn[href="#productos"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();abrirPedido()}));
+/* barra de pedido: aparece al pasar la portada y se esconde al llegar al pie */
+(()=>{const po=$('.portada'),pie=$('footer');let antes=null;const act=()=>{const pasada=po?po.getBoundingClientRect().bottom<80:true,enPie=pie?pie.getBoundingClientRect().top<innerHeight-40:false,v=pasada&&!enPie;if(v!==antes){antes=v;window.PASO_PORTADA=v;carro()}};
+addEventListener('scroll',act,{passive:true});addEventListener('resize',act);act()})();
 $('#cerrarHoja').onclick=()=>hoja.close();
 hoja.addEventListener('click',e=>{if(e.target===hoja)hoja.close()});
 const manana=()=>{const d=new Date(Date.now()+864e5);return d.toLocaleDateString('sv')};
 function resumenHTML(){
-  return PRODS.filter(p=>CANT[p.id]).map(p=>`<div class="linea"><span>${esc(p.nombre)} ${String(p.kg).replace('.',',')} kg</span><b>${CANT[p.id]}</b></div>`).join('')
+  return PRODS.map(p=>{const n=CANT[p.id]||0;return `<div class="linea elegir"><span>${esc(p.nombre)} ${String(p.kg).replace('.',',')} kg<small>${p.kg<10?'bolsas':'sacas'}</small></span><div class="cant"><button type="button" data-menos="${p.id}" aria-label="Quitar uno">−</button><input inputmode="numeric" value="${n||''}" placeholder="0" data-cant="${p.id}" aria-label="Cantidad de ${esc(p.nombre)}"><button type="button" data-mas="${p.id}" aria-label="Agregar uno">+</button></div></div>`}).join('')
     +`<p class="nota">El precio depende del volumen y de cada negocio. Te lo confirmamos por WhatsApp antes de entregar.</p>`}
 function paso(){
   document.querySelectorAll('#etapas i').forEach((x,i)=>x.classList.toggle('on',i<PASO));
   const c=$('#hojaCuerpo'),p=$('#hojaPie');
   if(PASO===1){
-    $('#hojaTit').textContent='Tu cotización';
+    $('#hojaTit').textContent='¿Qué necesitas?';
     c.innerHTML=resumenHTML();
-    p.innerHTML=`<button class="btn oscuro" type="button" onclick="PASO=2;paso()">Seguir</button>`;
+    const hay=Object.values(CANT).some(Boolean);
+    p.innerHTML=`<button class="btn oscuro" type="button" ${hay?'':'disabled'} onclick="PASO=2;paso()">${hay?'Seguir':'Elige al menos uno'}</button>`;
   }else if(PASO===2){
     $('#hojaTit').textContent='Entrega';DATOS.entrega=DATOS.entrega||'retiro';DATOS.fecha=DATOS.fecha&&DATOS.fecha>=manana()?DATOS.fecha:manana();
     c.innerHTML=`<div class="opciones">
@@ -651,9 +666,11 @@ addEventListener('scroll',()=>{const r=o.getBoundingClientRect();if(r.bottom<0||
 
 
 
-/* video: se reproduce solo cuando se ve, y no con movimiento reducido */
-(()=>{const v=$('.envivo video');if(!v)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('loop');return}
-new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.25}).observe(v)})();
+/* video: se reproduce solo cuando se ve. En iPhone (ahorro de batería o sin gesto previo) play() puede fallar: se reintenta al primer toque o scroll */
+(()=>{const v=$('.envivo video');if(!v)return;v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.preload='auto';
+let visto=false;const tocar=()=>{if(visto&&v.paused)v.play().catch(()=>{})};
+['touchstart','touchend','scroll','click'].forEach(ev=>addEventListener(ev,tocar,{passive:true}));
+new IntersectionObserver(es=>es.forEach(e=>{visto=e.isIntersecting;if(visto){v.play().catch(()=>{})}else v.pause()}),{threshold:.15}).observe(v)})();
 
 /* video de Sebastián: play con sonido; pausa el crepitar de fondo */
 (()=>{const f=$('.probado-video');if(!f)return;const v=f.querySelector('video'),b=f.querySelector('.play');v.controls=false;
