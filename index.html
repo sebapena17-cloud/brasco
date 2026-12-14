@@ -199,9 +199,59 @@ body::after{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;
 .sonido.on{color:var(--oro);border-color:var(--oro)}
 .sonido .ondas{opacity:0;transition:opacity .3s}.sonido.on .ondas{opacity:1}
 @media (prefers-reduced-motion:reduce){.rev{opacity:1;transform:none}.intro{display:none}body::after{animation:none}}
+
+/* ===== Animaciones finas ===== */
+.progreso{position:fixed;top:0;left:0;right:0;height:2px;z-index:40;background:linear-gradient(90deg,#b77a2a,var(--oro),#ffd38a);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+.portada h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.portada h1 .ln>span{display:block;transform:translateY(105%);transition:transform 1.2s cubic-bezier(.19,1,.22,1)}
+.listo-h .portada h1 .ln>span{transform:none}
+.portada h1 .ln:nth-child(2)>span{transition-delay:.12s}.portada h1 .ln:nth-child(3)>span{transition-delay:.24s}.portada h1 .ln:nth-child(4)>span{transition-delay:.36s}
+.portada .lema,.portada p.sub,.portada .acciones{opacity:0;transform:translateY(14px);transition:opacity 1s .55s,transform 1s .55s cubic-bezier(.19,1,.22,1)}
+.portada p.sub{transition-delay:.7s}.portada .acciones{transition-delay:.85s}
+.listo-h .portada .lema,.listo-h .portada p.sub,.listo-h .portada .acciones{opacity:1;transform:none}
+.sello-caja{position:relative;perspective:900px;margin:0 0 26px}
+.sello-caja::before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,#ff8a3a55,#E8B45C22 45%,transparent 70%);filter:blur(28px);animation:respira 4.5s ease-in-out infinite;z-index:-1}
+@keyframes respira{0%,100%{opacity:.55;transform:scale(.95)}50%{opacity:1;transform:scale(1.08)}}
+.sello-caja .sello{margin:0;transition:transform .6s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.sello-caja::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;background:linear-gradient(115deg,transparent 35%,#fff3 48%,transparent 60%);background-size:250% 100%;background-position:120% 0;mix-blend-mode:overlay;animation:brillo 6s 2.6s ease-in-out infinite}
+@keyframes brillo{0%{background-position:120% 0}22%,100%{background-position:-60% 0}}
+.rotulo{position:relative}
+.rotulo.rev::after{content:"";position:absolute;left:0;bottom:-7px;height:1px;width:0;background:var(--oro);transition:width 1.2s .3s cubic-bezier(.19,1,.22,1)}
+.rotulo.rev.ver::after{width:42px}
+.prod{transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .4s,box-shadow .5s;transform-style:preserve-3d}
+.prod:hover{border-color:#E8B45C55;box-shadow:0 30px 60px -30px #000,0 0 0 1px #E8B45C22}
+.prod .foto img{transition:transform 1.4s cubic-bezier(.2,.7,.2,1),filter .6s}
+.prod:hover .foto img{transform:scale(1.06);filter:saturate(1.05)}
+.prod .foto .luz{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(500px circle at var(--mx,50%) var(--my,50%),#ffd38a22,transparent 45%);opacity:0;transition:opacity .4s}
+.prod:hover .foto .luz{opacity:1}
+.cant .sub b.salta{animation:salta .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes salta{0%{transform:scale(1)}40%{transform:scale(1.35);color:#ffd38a}100%{transform:scale(1)}}
+.paso .foto{clip-path:inset(100% 0 0 0);transition:clip-path 1.5s cubic-bezier(.77,0,.18,1)}
+.paso.ver .foto{clip-path:inset(0 0 0 0)}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff55 50%,transparent 70%);transform:translateX(-120%);transition:transform .9s cubic-bezier(.19,1,.22,1)}
+.btn:hover::after{transform:translateX(120%)}
+.puntero{position:fixed;left:0;top:0;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--oro);box-shadow:0 0 14px 4px #ff9a4a88;pointer-events:none;z-index:90;opacity:0;transition:opacity .3s,width .3s,height .3s,margin .3s}
+.puntero.grande{width:44px;height:44px;margin:-22px 0 0 -22px;background:#E8B45C22;box-shadow:0 0 0 1px var(--oro)}
+@media (hover:none),(pointer:coarse){.puntero{display:none}}
+@media (prefers-reduced-motion:reduce){.portada h1 .ln>span,.portada .lema,.portada p.sub,.portada .acciones{transform:none!important;opacity:1!important}.paso .foto{clip-path:none}.sello-caja::before,.sello-caja::after{animation:none}}
+
+.origen{position:relative;min-height:88svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;padding:0}
+.origen .img{position:absolute;inset:-12% 0;z-index:-1;background:url(img/nevados.jpg) center 40%/cover;will-change:transform}
+.origen::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--negro) 0%,transparent 22%,transparent 50%,#0A0806e8 88%,var(--negro))}
+.origen .cont{padding-bottom:80px;width:100%}
+.origen h2{font:600 clamp(40px,10vw,96px)/.92 var(--tit);text-transform:uppercase;letter-spacing:.04em;margin:0 0 16px}
+.origen p{color:var(--crema);opacity:.8;max-width:34em;margin:0}
+.origen .coord{display:block;margin-top:26px;font:500 12px/1 var(--tit);letter-spacing:.35em;color:var(--oro)}
+.cita{position:relative;overflow:hidden;isolation:isolate}
+.cita::before{content:"";position:absolute;inset:0;z-index:-1;background:url(img/asado.jpg) center/cover;opacity:.45;filter:blur(1px)}
+.cita::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,#0A080688,var(--negro) 80%)}
+.creditos{width:100%;font-size:11px;opacity:.6;margin-top:6px}
+.creditos a{color:inherit}
 </style>
 </head>
 <body>
+<div class="progreso" id="progreso"></div><div class="puntero" id="puntero"></div>
 <div class="intro" id="intro" aria-hidden="true"><div><img src="img/sello.png" alt=""><i></i><span>PROBADO SACO POR SACO</span></div></div>
 
 <header class="barra"><div class="cont">
@@ -211,8 +261,8 @@ body::after{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;
 
 <main>
 <section class="portada" aria-label="BRASCO"><div class="fondo" role="img" aria-label="Brasas de carbón encendidas"></div><canvas id="brasas" aria-hidden="true"></canvas><div class="cont">
-  <img class="sello" src="img/sello.png" alt="Sello BRASCO: carbón de leña nativa, Región de Ñuble, Chile" width="640" height="640">
-  <h1>Carbón de leña nativa para tu negocio</h1>
+  <div class="sello-caja"><img class="sello" src="img/sello.png" alt="Sello BRASCO: carbón de leña nativa, Región de Ñuble, Chile" width="640" height="640"></div>
+  <h1 aria-label="Carbón de leña nativa para tu negocio"><span class="ln" aria-hidden="true"><span>Carbón de</span></span><span class="ln" aria-hidden="true"><span>leña nativa</span></span><span class="ln" aria-hidden="true"><span>para tu negocio</span></span></h1>
   <p class="lema">Probado saco por saco</p>
   <p class="sub">Abastecemos almacenes, botillerías y restoranes en Coihueco y Chillán. Precio especial por volumen y pedido en 3 pasos.</p>
   <div class="acciones"><a class="btn" href="#productos">Pedir cotización</a><a class="btn borde" id="waArriba" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
@@ -230,6 +280,13 @@ body::after{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;
   </div>
 </div></section>
 
+
+<section class="origen" aria-label="Origen"><div class="img" role="img" aria-label="Nevados de Chillán sobre los campos de Ñuble"></div><div class="cont">
+  <span class="rotulo rev">Origen</span>
+  <h2 class="rev">Cordillera<br>de Ñuble</h2>
+  <p class="rev">Nuestro carbón nace de leña nativa a los pies de los Nevados de Chillán. Bosque, volcán y tiempo: por eso prende parejo y dura.</p>
+  <span class="coord rev">36°52′ S · 71°23′ O</span>
+</div></section>
 
 <section id="productos"><div class="cont">
   <span class="rotulo rev">Productos</span><h2 class="tit rev">Lo que hay en bodega</h2>
@@ -271,6 +328,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;
   <img class="sello-pie" src="img/sello-chico.png" alt="BRASCO">
   <span>Carbón de leña nativa · Región de Ñuble, Chile</span>
   <a class="btn" style="margin-left:auto" id="waAbajo" href="#" target="_blank" rel="noopener">WhatsApp</a>
+  <p class="creditos">Fotos de los Nevados de Chillán (Dropus) y del asado (Maxd2), editadas, de Wikimedia Commons bajo licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>
 </div></footer>
 
 <div class="carro" id="carro" aria-live="polite"><div class="cont">
@@ -313,7 +371,7 @@ async function cargar(){
 }
 function pintar(){
   $('#lista').innerHTML=PRODS.map(p=>{const n=CANT[p.id]||0;
-    return `<article class="prod"><div class="foto">${p.fotos&&p.fotos[0]?`<img src="${esc(p.fotos[0])}" alt="${esc(p.nombre)}" loading="lazy">`:''}<span class="stock${p.disponible?'':' no'}">${p.disponible?'Disponible':'A pedido'}</span></div>
+    return `<article class="prod"><div class="foto"><span class="luz"></span>${p.fotos&&p.fotos[0]?`<img src="${esc(p.fotos[0])}" alt="${esc(p.nombre)}" loading="lazy">`:''}<span class="stock${p.disponible?'':' no'}">${p.disponible?'Disponible':'A pedido'}</span></div>
     <div class="cuerpo"><h3>${esc(p.nombre)} · ${String(p.kg).replace('.',',')} kg</h3>
     <p class="desc">Carbón ${esc((p.tipo||'vegetal').toLowerCase())}.${p.desc?' '+esc(p.desc):''}</p>
         <div class="cant"><button type="button" data-menos="${p.id}" aria-label="Quitar uno">−</button><input inputmode="numeric" value="${n||''}" placeholder="0" data-cant="${p.id}" aria-label="Cantidad de ${esc(p.nombre)}"><button type="button" data-mas="${p.id}" aria-label="Agregar uno">+</button>
@@ -474,6 +532,38 @@ const finoMouse=matchMedia('(hover:hover) and (pointer:fine)').matches;
 if(finoMouse)document.addEventListener('pointerover',e=>{const el=e.target.closest('.btn,nav a,summary,.cant button');if(el&&el!==window._ult){window._ult=el;suena('roce')}});
 window.sonarEnvio=()=>suena('fosforo');
 })();
+
+/* ===== Animaciones finas ===== */
+(()=>{
+const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches,fino=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const intro=document.getElementById('intro');
+setTimeout(()=>document.documentElement.classList.add('listo-h'),intro?2500:150);
+/* barra dorada de avance */
+const pr=$('#progreso');addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;pr.style.transform=`scaleX(${h>0?scrollY/h:0})`},{passive:true});
+if(quieto)return;
+/* sello que se inclina con el mouse o el teléfono */
+const se=$('.sello-caja .sello');
+const inclinar=(x,y)=>se.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg) scale(1.02)`;
+if(fino)addEventListener('pointermove',e=>{if(scrollY<innerHeight)inclinar(e.clientX/innerWidth-.5,e.clientY/innerHeight-.5)},{passive:true});
+addEventListener('deviceorientation',e=>{if(e.gamma!=null&&scrollY<innerHeight)inclinar(Math.max(-1,Math.min(1,e.gamma/40))*.5,Math.max(-1,Math.min(1,(e.beta-45)/40))*.5)},{passive:true});
+/* tarjetas con luz y giro que siguen el dedo o el mouse */
+document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.prod');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');if(fino)c.style.transform=`perspective(1000px) rotateY(${(x-.5)*6}deg) rotateX(${-(y-.5)*6}deg) translateY(-4px)`},{passive:true});
+document.addEventListener('pointerout',e=>{const c=e.target.closest&&e.target.closest('.prod');if(c&&!c.contains(e.relatedTarget))c.style.transform=''});
+/* el número salta al cambiar la cantidad */
+document.addEventListener('click',e=>{const m=e.target.closest('[data-mas],[data-menos]');if(!m)return;const id=m.dataset.mas||m.dataset.menos;setTimeout(()=>{const b=document.querySelector(`[data-mas="${id}"]`)?.closest('.cant')?.querySelector('.sub b');if(b){b.classList.remove('salta');void b.offsetWidth;b.classList.add('salta')}},0)});
+/* botones con imán y puntero de brasa (computador) */
+if(fino){const pu=$('#puntero');let px=0,py=0,cx=0,cy=0;
+  addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY;pu.style.opacity=1;const b=e.target.closest&&e.target.closest('.btn,a,button,summary');pu.classList.toggle('grande',!!b)},{passive:true});
+  document.addEventListener('pointerleave',()=>pu.style.opacity=0);
+  (function seguir(){cx+=(px-cx)*.2;cy+=(py-cy)*.2;pu.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(seguir)})();
+  document.addEventListener('pointermove',e=>{const b=e.target.closest&&e.target.closest('.btn');document.querySelectorAll('.btn[data-iman]').forEach(o=>{if(o!==b){o.style.transform='';o.removeAttribute('data-iman')}});
+    if(!b||b.closest('dialog'))return;const r=b.getBoundingClientRect();b.dataset.iman=1;b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`},{passive:true})}
+})();
+
+/* parallax del origen */
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const o=$('.origen'),im=$('.origen .img');
+addEventListener('scroll',()=>{const r=o.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;im.style.transform=`translateY(${(r.top/innerHeight)*-60}px)`},{passive:true})})();
 </script>
 </body>
 </html>
